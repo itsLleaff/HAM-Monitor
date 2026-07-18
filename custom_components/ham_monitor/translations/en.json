@@ -1,0 +1,61 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Connect to HAM Server",
+        "description": "Enter the URL of your HAM (Home Assistant Monitor) server and this instance's ingest token.",
+        "data": {
+          "ham_url": "HAM Server URL",
+          "api_token": "Ingest Token"
+        },
+        "data_description": {
+          "ham_url": "The base URL of your HAM server (e.g., http://192.168.1.50:1648)",
+          "api_token": "The ingest token shown once when this instance was added in the HAM dashboard (starts with hamk_). If lost, rotate the token from the instance's page in HAM."
+        }
+      },
+      "domains": {
+        "title": "Select Entity Domains",
+        "description": "Choose which entity domains to monitor. State changes for entities in these domains will be forwarded to HAM for health analysis.",
+        "data": {
+          "entity_domains": "Entity Domains"
+        }
+      },
+      "reconfigure": {
+        "title": "Update HAM Connection",
+        "description": "Change the HAM server URL or enter a new ingest token (e.g. after rotating it in HAM).",
+        "data": {
+          "ham_url": "HAM Server URL",
+          "api_token": "Ingest Token"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Cannot connect to HAM server. Please verify the URL is reachable.",
+      "invalid_auth": "Authentication failed. Please check this instance's ingest token (rotate it in HAM if lost).",
+      "unknown": "An unexpected error occurred. Please check the Home Assistant logs."
+    },
+    "abort": {
+      "already_configured": "HAM Monitor is already configured. Use Options to update settings."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "HAM Monitor Options",
+        "description": "Choose what to monitor. Pick whole domains, or select specific entities to narrow it down. If you pick specific entities, only those are monitored.",
+        "data": {
+          "entity_domains": "Entity Domains",
+          "entity_ids": "Extra entities to include (optional)",
+          "entity_exclude": "Entities to exclude (optional)",
+          "send_logs": "Forward system error logs to HAM",
+          "log_poll_interval": "Log poll interval (seconds)",
+          "heartbeat_interval": "Heartbeat interval (seconds)"
+        },
+        "data_description": {
+          "entity_ids": "Monitored in addition to the selected domains — works even if the entity's domain isn't selected.",
+          "entity_exclude": "Never monitored — overrides both the domains and the include list above."
+        }
+      }
+    }
+  }
+}
