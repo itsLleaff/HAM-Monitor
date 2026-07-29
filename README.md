@@ -34,9 +34,9 @@ A custom Home Assistant integration that connects your HA instance to the **HAM 
 
 ### Step 0: Get the ingest token from HAM
 
-In the HAM dashboard, add this instance under **Instances → Add Instance**. A one-time
+In the HAM dashboard, add this instance under **Dashboard → Add Instance**. A one-time
 **ingest token** (starts with `hamk_`) is shown — copy it. If you lose it, use the
-**rotate token** action on the Instances page to get a new one.
+**rotate ingest token** action on the instance's own page to get a new one.
 
 ### Step 1: Connect to HAM Server
 
@@ -116,7 +116,7 @@ POST /api/v1/telemetry/events
 
 ### "Authentication failed"
 - The ingest token is specific to this instance and shown only once when the instance
-  is added in HAM. Rotate it from HAM's Instances page and reconfigure the integration.
+  is added in HAM. Rotate it from the instance's page in HAM and reconfigure the integration.
 
 ### No events appearing in HAM
 - Check Home Assistant logs for `ham_monitor` entries: **Settings → System → Logs**
