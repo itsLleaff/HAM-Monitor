@@ -1,7 +1,7 @@
 {
   "domain": "ham_monitor",
   "name": "HAM Monitor",
-  "version": "2.5.0",
+  "version": "2.5.1",
   "documentation": "https://github.com/itsLleaff/HAM-Monitor",
   "issue_tracker": "https://github.com/itsLleaff/HAM-Monitor/issues",
   "codeowners": ["@foate"],

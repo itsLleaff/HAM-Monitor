@@ -139,12 +139,14 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
                         "will keep retrying in background",
                         resp.status,
                     )
-        except aiohttp.ClientError as err:
+        except (aiohttp.ClientError, asyncio.TimeoutError) as err:
             _LOGGER.warning(
                 "Could not reach HAM server at %s on startup: %s — "
                 "will keep retrying in background",
                 ham_url,
-                err,
+                # A total-timeout error stringifies to nothing; name the class
+                # instead, or the line ends in a blank and says nothing.
+                str(err) or type(err).__name__,
             )
 
     # ── Telemetry sender helper ──────────────────────────────────────────────
@@ -171,8 +173,12 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
                         resp.status,
                         event_type,
                     )
-        except aiohttp.ClientError as err:
-            _LOGGER.debug("Failed to send %s event to HAM: %s", event_type, err)
+        except (aiohttp.ClientError, asyncio.TimeoutError) as err:
+            _LOGGER.debug(
+                "Failed to send %s event to HAM: %s",
+                event_type,
+                str(err) or type(err).__name__,
+            )
 
     async def _send_log(error_level: str, raw_message: str, source: str = "core") -> None:
         """POST a telemetry log entry to the HAM backend."""
@@ -190,8 +196,8 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
                     _LOGGER.debug(
                         "HAM logs endpoint returned %s", resp.status
                     )
-        except aiohttp.ClientError as err:
-            _LOGGER.debug("Failed to send log to HAM: %s", err)
+        except (aiohttp.ClientError, asyncio.TimeoutError) as err:
+            _LOGGER.debug("Failed to send log to HAM: %s", str(err) or type(err).__name__)
 
     # Sets for O(1) lookups. Composition: exclusions win over everything;
     # explicitly-picked entities are monitored even if their domain isn't
